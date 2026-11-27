@@ -1,0 +1,671 @@
+.vto-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: clamp(10px, 2.2vw, 28px);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.vto-modal[hidden] {
+    display: none;
+}
+
+.vto-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 5, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.vto-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(1260px, 100%);
+    max-height: calc(100vh - 28px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(198, 255, 0, 0.35);
+    border-radius: 24px;
+    background: linear-gradient(155deg, #13170f 0%, #0b0d09 100%);
+    color: #f4f5ed;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), 0 0 40px rgba(198, 255, 0, 0.1);
+    animation: vtoPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vtoPopIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vto-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(236, 241, 220, 0.1);
+    background: rgba(15, 19, 12, 0.9);
+}
+
+.vto-brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vto-live-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--neon, #c6ff00);
+    box-shadow: 0 0 12px rgba(198, 255, 0, 0.85);
+}
+
+.vto-kicker {
+    display: block;
+    color: var(--neon, #c6ff00);
+    font-size: 0.54rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.vto-brand-badge h2 {
+    margin: 2px 0 0;
+    font-family: Manrope, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.vto-brand-badge h2 em {
+    color: var(--neon, #c6ff00);
+    font-style: italic;
+}
+
+.vto-mode-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: 1px solid rgba(236, 241, 220, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.vto-mode-tab {
+    height: 36px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #c5cab9;
+    font: 700 0.73rem "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.vto-mode-tab svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vto-mode-tab.active {
+    background: var(--neon, #c6ff00);
+    color: #0c0e0a;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(198, 255, 0, 0.28);
+}
+
+.vto-close-btn {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(236, 241, 220, 0.15);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e6da;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.vto-close-btn:hover {
+    border-color: var(--neon, #c6ff00);
+    color: var(--neon, #c6ff00);
+    transform: rotate(90deg);
+}
+
+.vto-close-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.vto-body {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) 360px;
+    overflow: auto;
+}
+
+.vto-stage-col {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-right: 1px solid rgba(236, 241, 220, 0.09);
+}
+
+.vto-canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 520px;
+    overflow: hidden;
+    border: 1px solid rgba(198, 255, 0, 0.26);
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 35%, #1d2418 0%, #0d100a 75%);
+    cursor: grab;
+    touch-action: none;
+}
+
+.vto-canvas-wrap:active {
+    cursor: grabbing;
+}
+
+#vtoCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vto-hud-top {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.vto-hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid rgba(198, 255, 0, 0.35);
+    border-radius: 999px;
+    background: rgba(12, 15, 10, 0.78);
+    backdrop-filter: blur(10px);
+    color: #eef1e6;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.vto-hud-pill i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neon, #c6ff00);
+    box-shadow: 0 0 8px var(--neon, #c6ff00);
+}
+
+.vto-hud-hint {
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(12, 15, 10, 0.68);
+    color: #b7bdb0;
+    font-size: 0.64rem;
+    font-weight: 600;
+}
+
+.vto-face-presets {
+    position: absolute;
+    top: 54px;
+    left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid rgba(236, 241, 220, 0.16);
+    border-radius: 999px;
+    background: rgba(12, 15, 10, 0.82);
+    backdrop-filter: blur(10px);
+}
+
+.vto-face-presets[hidden] {
+    display: none;
+}
+
+.vto-face-presets span {
+    color: #a8afa0;
+    font-size: 0.63rem;
+    font-weight: 700;
+    margin-right: 2px;
+}
+
+.vto-face-btn {
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: transparent;
+    color: #dfe3d5;
+    font: 700 0.64rem "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.vto-face-btn.active {
+    border-color: var(--neon, #c6ff00);
+    background: rgba(198, 255, 0, 0.18);
+    color: var(--neon, #c6ff00);
+}
+
+/* Picture-in-Picture Referensi Produk Asli */
+.vto-ref-pip {
+    position: absolute;
+    top: 52px;
+    right: 14px;
+    width: 112px;
+    overflow: hidden;
+    border: 1px solid rgba(198, 255, 0, 0.45);
+    border-radius: 13px;
+    background: rgba(11, 14, 9, 0.88);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+
+.vto-ref-pip img {
+    display: block;
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    object-position: center 42%;
+}
+
+.vto-ref-caption {
+    padding: 6px 8px;
+    border-top: 1px solid rgba(236, 241, 220, 0.12);
+}
+
+.vto-ref-caption span {
+    display: block;
+    color: var(--neon, #c6ff00);
+    font-size: 0.46rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.vto-ref-caption strong {
+    display: block;
+    margin-top: 1px;
+    color: #f4f5ed;
+    font-size: 0.58rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vto-hud-bottom {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1px solid rgba(236, 241, 220, 0.14);
+    border-radius: 14px;
+    background: rgba(11, 14, 9, 0.84);
+    backdrop-filter: blur(12px);
+}
+
+.vto-active-frame-tag {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vto-active-frame-tag small {
+    color: var(--neon, #c6ff00);
+    font-size: 0.56rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.vto-active-frame-tag strong {
+    font-family: Manrope, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.vto-active-frame-tag span {
+    color: #acb2a2;
+    font-size: 0.67rem;
+}
+
+.vto-stage-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vto-action-btn {
+    height: 36px;
+    padding: 0 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid rgba(236, 241, 220, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #eef1e6;
+    font: 700 0.7rem "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.vto-action-btn[hidden] {
+    display: none;
+}
+
+.vto-action-btn:hover {
+    border-color: var(--neon, #c6ff00);
+    color: var(--neon, #c6ff00);
+}
+
+.vto-action-btn.neon {
+    border-color: transparent;
+    background: var(--neon, #c6ff00);
+    color: #0c0e0a;
+    font-weight: 800;
+}
+
+.vto-action-btn.neon:hover {
+    background: #d5ff2b;
+    color: #0c0e0a;
+}
+
+.vto-action-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.vto-adjust-bar {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    border: 1px solid rgba(236, 241, 220, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.vto-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vto-slider-group span {
+    display: flex;
+    justify-content: space-between;
+    color: #b7bdb0;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.vto-slider-group span b {
+    color: var(--neon, #c6ff00);
+}
+
+.vto-slider-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--neon, #c6ff00);
+    cursor: pointer;
+}
+
+/* SIDEBAR KOLEKSI FRAME */
+.vto-sidebar {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(11, 13, 9, 0.65);
+}
+
+.vto-fit-box {
+    padding: 13px 15px;
+    border: 1px solid rgba(198, 255, 0, 0.3);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(198, 255, 0, 0.1), rgba(255, 255, 255, 0.02));
+}
+
+.vto-fit-kicker {
+    display: block;
+    color: var(--neon, #c6ff00);
+    font-size: 0.54rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.vto-fit-box strong {
+    display: block;
+    margin-top: 3px;
+    font-family: Manrope, sans-serif;
+    font-size: 0.92rem;
+    color: #fff;
+}
+
+.vto-fit-box p {
+    margin: 5px 0 0;
+    color: #b8beae;
+    font-size: 0.71rem;
+    line-height: 1.5;
+}
+
+.vto-selector-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vto-selector-head span {
+    color: #9da392;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.vto-search {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid rgba(236, 241, 220, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4f5ed;
+    font: 600 0.73rem "DM Sans", sans-serif;
+    outline: none;
+}
+
+.vto-search:focus {
+    border-color: var(--neon, #c6ff00);
+}
+
+.vto-frame-list {
+    flex: 1;
+    min-height: 220px;
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.vto-frame-item {
+    width: 100%;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border: 1px solid rgba(236, 241, 220, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #f4f5ed;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.vto-frame-item:hover {
+    border-color: rgba(198, 255, 0, 0.4);
+    background: rgba(198, 255, 0, 0.05);
+}
+
+.vto-frame-item.active {
+    border-color: var(--neon, #c6ff00);
+    background: rgba(198, 255, 0, 0.12);
+    box-shadow: 0 0 18px rgba(198, 255, 0, 0.12);
+}
+
+.vto-frame-thumb {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #171b13;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vto-frame-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.vto-frame-meta strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vto-frame-meta small {
+    display: block;
+    margin-top: 2px;
+    color: #a9b09f;
+    font-size: 0.64rem;
+}
+
+.vto-frame-meta em {
+    display: inline-block;
+    margin-top: 3px;
+    color: var(--neon, #c6ff00);
+    font-style: normal;
+    font-size: 0.66rem;
+    font-weight: 800;
+}
+
+.vto-sidebar-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(236, 241, 220, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vto-price-col small {
+    display: block;
+    color: #9da392;
+    font-size: 0.6rem;
+}
+
+.vto-price-col strong {
+    font-family: Manrope, sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--neon, #c6ff00);
+}
+
+.vto-buy-btn {
+    min-height: 40px;
+    padding: 0 15px;
+    font-size: 0.72rem;
+}
+
+/* Tombol pemicu Virtual Try-On pada kartu produk */
+.btn-tryon-card {
+    min-height: 36px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(198, 255, 0, 0.55);
+    border-radius: 8px;
+    background: rgba(198, 255, 0, 0.08);
+    color: var(--neon, #c6ff00);
+    font: 800 0.7rem "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-tryon-card:hover {
+    background: var(--neon, #c6ff00);
+    color: #0c0e0a;
+}
+
+.btn-tryon-card svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+}
+
+@media (max-width: 960px) {
+    .vto-body {
+        grid-template-columns: 1fr;
+    }
+    .vto-stage-col {
+        border-right: 0;
+        border-bottom: 1px solid rgba(236, 241, 220, 0.1);
+    }
+    .vto-adjust-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+}

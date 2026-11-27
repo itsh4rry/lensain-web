@@ -1,0 +1,16 @@
+# Build & sistem
+target/
+.DS_Store
+.env
+*.log
+*.zip
+nb-configuration.xml
+
+# Dokumen tugas, presentasi & diagram lokal (tidak diperlukan untuk deploy web)
+*.docx
+*.pdf
+*.pptx
+*-lensain.png
+Act Diagram.jpeg
+Menu Kategori*.png
+referensi-home.png

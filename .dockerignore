@@ -1,0 +1,15 @@
+# Abaikan hasil build lokal, file sistem, dan dokumen tugas agar build Docker ringan & cepat
+target/
+.git/
+.gitignore
+.DS_Store
+*.log
+*.zip
+*.docx
+*.pdf
+*.pptx
+*-lensain.png
+Act Diagram.jpeg
+Menu Kategori*.png
+referensi-home.png
+nb-configuration.xml
