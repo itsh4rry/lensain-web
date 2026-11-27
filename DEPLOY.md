@@ -38,23 +38,21 @@ Proyek ini sudah dilengkapi `Dockerfile`, `docker/entrypoint.sh`, `.dockerignore
 
 ---
 
-## Opsi B: Hosting Gratis Total (Render + Aiven MySQL — Rp0)
+## Opsi B: Hosting Gratis Total Tanpa Kartu Kredit (Render + TiDB Cloud — Rp0)
 
-1. **Buat MySQL Gratis di Aiven**:
-   * Daftar di [aiven.io](https://aiven.io) → **Create Service → MySQL → Free Plan**.
-   * Catat `Host`, `Port`, `Database Name` (`defaultdb`), `User`, dan `Password`.
-   * Import `database/schema-cloud.sql` ke database `defaultdb`.
-2. **Deploy Web di Render**:
-   * Buka [render.com](https://render.com) → **New + → Web Service** → pilih repo GitHub `lensain-web`.
-   * **Runtime**: `Docker` (otomatis mendeteksi `Dockerfile`), **Instance Type**: `Free`.
-   * Tambahkan **Environment Variables**:
+1. **Buat Database MySQL Gratis di TiDB Cloud (Tanpa Kartu Kredit)**:
+   * Daftar di [tidbcloud.com](https://tidbcloud.com) (login Google/GitHub) → **Create Cluster → TiDB Cloud Starter (Free)** → pilih region **Singapore (ap-southeast-1)**.
+   * Buka menu **SQL Editor** di dashboard TiDB Cloud → buat database `lensa_in_db` (atau pakai `test`), lalu jalankan isi file `database/schema-cloud.sql`.
+   * Klik tombol **Connect** → pilih tab **Java** untuk menyalin `Host`, `Port` (`4000`), `User`, dan `Password`.
+2. **Deploy Web di Render (Tanpa Kartu Kredit)**:
+   * Buka [dashboard.render.com](https://dashboard.render.com) → login dengan GitHub → **New + → Blueprint** → pilih repo `lensain-web` (otomatis membaca `render.yaml` dengan `plan: free`).
+   * Isi 3 **Environment Variables**:
      ```env
-     LENSAIN_DB_URL=jdbc:mysql://<AIVEN_HOST>:<AIVEN_PORT>/defaultdb?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Jakarta&sslMode=REQUIRED
-     LENSAIN_DB_USER=<AIVEN_USER>
-     LENSAIN_DB_PASSWORD=<AIVEN_PASSWORD>
-     LENSAIN_UPLOAD_DIR=/data/lensain-uploads
+     LENSAIN_DB_URL=jdbc:mysql://<TIDB_HOST>:4000/lensa_in_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Jakarta&sslMode=REQUIRED
+     LENSAIN_DB_USER=<TIDB_USER>
+     LENSAIN_DB_PASSWORD=<TIDB_PASSWORD>
      ```
-   * Klik **Create Web Service** dan tunggu build selesai (±3–5 menit). Akses langsung lewat link `https://xxxx.onrender.com/`.
+   * Klik **Apply** dan tunggu build selesai (±3–5 menit). Akses langsung lewat link `https://lensain-web.onrender.com/`.
 
 ---
 
