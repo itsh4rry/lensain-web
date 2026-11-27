@@ -109,7 +109,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-    <link href="<%=context%>/assets/css/style.css?v=ltd-15-1" rel="stylesheet">
+    <link href="<%=context%>/assets/css/style.css?v=mobile-full-1" rel="stylesheet">
 </head>
 <body class="catalog-page">
 <header class="site-header">

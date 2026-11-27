@@ -78,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="<%=ctx%>/assets/css/style.css?v=proof-1" rel="stylesheet">
+    <link href="<%=ctx%>/assets/css/style.css?v=mobile-full-1" rel="stylesheet">
 </head>
 <body class="account-page">
 <header class="site-header">
