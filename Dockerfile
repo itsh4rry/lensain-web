@@ -17,9 +17,9 @@ FROM tomcat:10.1-jdk17-temurin
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=builder /app/target/LensaIn.war /usr/local/tomcat/webapps/ROOT.war
 
-# Direktori upload persisten (mount Volume ke /data/lensain-uploads di Railway/VPS)
+# Direktori upload persisten & optimasi memori JVM agar stabil di container 512MB (Render Free) maupun RAM lebih besar
 ENV LENSAIN_UPLOAD_DIR=/data/lensain-uploads \
-    CATALINA_OPTS="-Xms256m -Xmx512m -Djava.security.egd=file:/dev/./urandom"
+    CATALINA_OPTS="-XX:InitialRAMPercentage=25.0 -XX:MaxRAMPercentage=65.0 -Djava.security.egd=file:/dev/./urandom"
 RUN mkdir -p /data/lensain-uploads
 
 # Entrypoint untuk dukungan port dinamis ($PORT) & HTTPS reverse proxy (Railway/Render)

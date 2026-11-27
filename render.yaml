@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: lensain-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: LENSAIN_UPLOAD_DIR
+        value: /data/lensain-uploads
+      - key: LENSAIN_DB_URL
+        sync: false
+      - key: LENSAIN_DB_USER
+        sync: false
+      - key: LENSAIN_DB_PASSWORD
+        sync: false
