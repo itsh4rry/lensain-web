@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/virtual-tryon.css?v=vto-real-2">
+<link rel="stylesheet" href="<%=request.getContextPath()%>/assets/css/virtual-tryon.css?v=vto-mobile-1">
 <div class="vto-modal" id="vtoModal" role="dialog" aria-modal="true" aria-labelledby="vtoTitle" hidden>
     <div class="vto-backdrop" id="vtoBackdrop"></div>
     <div class="vto-dialog">

@@ -669,3 +669,156 @@
         grid-template-columns: 1fr 1fr;
     }
 }
+
+@media (max-width: 768px) {
+    .vto-modal {
+        padding: 0;
+        place-items: stretch;
+    }
+    .vto-dialog {
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: 0;
+    }
+    .vto-header {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    .vto-brand-badge {
+        flex: 1;
+        min-width: 0;
+        gap: 9px;
+    }
+    .vto-brand-badge h2 {
+        font-size: 1rem;
+    }
+    .vto-kicker {
+        font-size: 0.48rem;
+        letter-spacing: 0.14em;
+    }
+    .vto-close-btn {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+    .vto-mode-tabs {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 4px;
+        gap: 4px;
+        border-radius: 12px;
+    }
+    .vto-mode-tab {
+        height: 34px;
+        padding: 0 6px;
+        justify-content: center;
+        font-size: 0.64rem;
+        gap: 4px;
+        border-radius: 9px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .vto-mode-tab svg {
+        width: 13px;
+        height: 13px;
+        flex: 0 0 13px;
+    }
+    .vto-body {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .vto-stage-col {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Keluarkan semua bar HUD dari atas canvas agar tidak menutupi wajah/kacamata */
+    .vto-canvas-wrap {
+        aspect-ratio: auto;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        border-radius: 14px;
+        cursor: default;
+        touch-action: pan-y;
+    }
+    .vto-hud-top {
+        position: static;
+        order: 1;
+        padding: 8px 10px;
+        background: rgba(12, 15, 10, 0.94);
+        border-bottom: 1px solid rgba(236, 241, 220, 0.08);
+        pointer-events: auto;
+    }
+    .vto-hud-pill {
+        font-size: 0.64rem;
+        padding: 4px 10px;
+    }
+    .vto-hud-hint {
+        display: none;
+    }
+    .vto-face-presets {
+        position: static;
+        order: 2;
+        width: 100%;
+        border-radius: 0;
+        border: 0;
+        border-bottom: 1px solid rgba(236, 241, 220, 0.08);
+        padding: 7px 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    #vtoCanvas {
+        order: 3;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        cursor: grab;
+        touch-action: none;
+    }
+    .vto-ref-pip {
+        display: none;
+    }
+    .vto-hud-bottom {
+        position: static;
+        order: 4;
+        border-radius: 0;
+        border: 0;
+        border-top: 1px solid rgba(236, 241, 220, 0.1);
+        padding: 10px 12px;
+        gap: 10px;
+    }
+    .vto-active-frame-tag strong {
+        font-size: 0.88rem;
+    }
+    .vto-active-frame-tag span {
+        font-size: 0.63rem;
+    }
+    .vto-stage-btns {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+    .vto-action-btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 0.68rem;
+    }
+    .vto-adjust-bar {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+    .vto-sidebar {
+        padding: 14px 12px 24px;
+    }
+    .vto-frame-list {
+        max-height: 260px;
+    }
+}
