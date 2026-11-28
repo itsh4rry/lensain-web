@@ -82,7 +82,7 @@
 
             <div class="about-stats-strip">
                 <div class="about-stat-item">
-                    <strong>20+</strong>
+                    <strong>50</strong>
                     <span>Koleksi Kurasi Eksklusif</span>
                 </div>
                 <div class="about-stat-item">
