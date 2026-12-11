@@ -59,7 +59,7 @@ public class AccountServlet extends HttpServlet {
             // Kirim data pengguna ke halaman JSP
             request.setAttribute("user", user);
 
-            request.getRequestDispatcher("/account.jsp")
+            request.getRequestDispatcher("/WEB-INF/views/account.jsp")
                     .forward(request, response);
 
         } catch (SQLException | ClassCastException e) {

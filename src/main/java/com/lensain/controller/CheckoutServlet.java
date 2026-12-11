@@ -118,7 +118,7 @@ public class CheckoutServlet extends HttpServlet {
         request.setAttribute("defaultName", defaultName);
         request.setAttribute("defaultPhone", defaultPhone);
 
-        request.getRequestDispatcher("/checkout.jsp")
+        request.getRequestDispatcher("/WEB-INF/views/checkout.jsp")
                 .forward(request, response);
     }
 

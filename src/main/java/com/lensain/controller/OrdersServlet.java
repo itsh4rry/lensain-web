@@ -90,6 +90,6 @@ public class OrdersServlet extends HttpServlet {
 
         req.setAttribute("orders", rows);
         req.setAttribute("orderItems", orderItems);
-        req.getRequestDispatcher("/orders.jsp").forward(req, resp);
+        req.getRequestDispatcher("/WEB-INF/views/orders.jsp").forward(req, resp);
     }
 }

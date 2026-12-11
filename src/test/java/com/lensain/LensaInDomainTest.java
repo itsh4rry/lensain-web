@@ -10,8 +10,10 @@ import com.lensain.service.ProductSearchService;
 import com.lensain.service.ProductSearchService.RecommendedProduct;
 import com.lensain.service.ProductSearchService.SearchCriteria;
 import com.lensain.service.ProductSearchService.SearchOutcome;
+import com.lensain.util.DBConnection;
 import com.lensain.util.PaymentProofHelper;
 import com.lensain.util.UploadStorageHelper;
+import com.zaxxer.hikari.HikariConfig;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
@@ -36,6 +38,7 @@ public class LensaInDomainTest {
         suite.paymentProofValidationAndPathSafety();
         suite.uploadStorageFilenameAndPersistentPathSafety();
         suite.adminOrderStockTransitionLogic();
+        suite.hikariPoolConfigurationSafety();
         suite.searchAndRecommendationMultiCriteria();
         System.out.println("ALL LENSA.IN JUNIT DOMAIN TESTS PASSED");
     }
@@ -146,6 +149,31 @@ public class LensaInDomainTest {
         assertEquals(StockTransition.NONE, StockTransition.resolve("PENDING_PAYMENT", "PROCESSING"));
         assertEquals(StockTransition.NONE, StockTransition.resolve("PROCESSING", "SHIPPED"));
         assertEquals(StockTransition.DEDUCT, StockTransition.resolve("CANCELLED", "PROCESSING"));
+    }
+
+    @Test
+    void hikariPoolConfigurationSafety() {
+        String prevMax = System.getProperty("lensain.db_pool_max");
+        String prevMin = System.getProperty("lensain.db_pool_min_idle");
+        try {
+            System.clearProperty("lensain.db_pool_max");
+            System.clearProperty("lensain.db_pool_min_idle");
+            HikariConfig defaultCfg = DBConnection.buildConfig();
+            assertEquals("LensaInPool", defaultCfg.getPoolName());
+            assertEquals(8, defaultCfg.getMaximumPoolSize());
+            assertEquals(2, defaultCfg.getMinimumIdle());
+
+            System.setProperty("lensain.db_pool_max", "4");
+            System.setProperty("lensain.db_pool_min_idle", "10");
+            HikariConfig clampedCfg = DBConnection.buildConfig();
+            assertEquals(4, clampedCfg.getMaximumPoolSize());
+            assertEquals(4, clampedCfg.getMinimumIdle(), "minIdle tidak boleh melebihi maxPoolSize");
+        } finally {
+            if (prevMax == null) System.clearProperty("lensain.db_pool_max");
+            else System.setProperty("lensain.db_pool_max", prevMax);
+            if (prevMin == null) System.clearProperty("lensain.db_pool_min_idle");
+            else System.setProperty("lensain.db_pool_min_idle", prevMin);
+        }
     }
 
     @Test

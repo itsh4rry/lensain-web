@@ -40,20 +40,18 @@ public class CartServlet extends HttpServlet {
         if (session != null) {
             Map<String, CartItem> cart =
                     (Map<String, CartItem>) session.getAttribute("cart");
-            if (cart != null) {
+            if (cart != null && !cart.isEmpty()) {
+                java.util.Set<Long> productIds = new java.util.LinkedHashSet<>();
                 for (CartItem item : cart.values()) {
                     if (item != null && item.getProduct() != null) {
-                        long pid = item.getProduct().getId();
-                        if (!cartProductImages.containsKey(pid)) {
-                            try {
-                                ProductImage img = productDAO.findPrimaryImage(pid);
-                                if (img != null) {
-                                    cartProductImages.put(pid, img);
-                                }
-                            } catch (SQLException e) {
-                                getServletContext().log("Gagal memuat gambar produk #" + pid + " untuk keranjang.", e);
-                            }
-                        }
+                        productIds.add(item.getProduct().getId());
+                    }
+                }
+                if (!productIds.isEmpty()) {
+                    try {
+                        cartProductImages.putAll(productDAO.findPrimaryImagesByIds(productIds));
+                    } catch (SQLException e) {
+                        getServletContext().log("Gagal memuat gambar produk untuk keranjang.", e);
                     }
                 }
             }
@@ -192,18 +190,45 @@ public class CartServlet extends HttpServlet {
 
                     } else {
 
-                        int availableStock =
-                                item.getVariant() != null
-                                ? item.getVariant().getStockQuantity()
-                                : item.getProduct().getStockQuantity();
-
-                        if (quantity > availableStock) {
+                        long productId = item.getProduct().getId();
+                        Product freshProduct = productDAO.findById(productId);
+                        if (freshProduct == null) {
+                            cart.remove(key);
                             throw new IllegalArgumentException(
-                                    "Stok tidak mencukupi. Stok tersedia: "
-                                    + availableStock);
+                                    "Produk sudah tidak tersedia dan dihapus dari keranjang.");
                         }
 
-                        item.setQuantity(quantity);
+                        int availableStock;
+                        if (item.getVariant() != null) {
+                            long variantId = item.getVariant().getId();
+                            ProductVariant freshVariant = null;
+                            for (ProductVariant v : variantDAO.findActiveByProductId(productId)) {
+                                if (v.getId() == variantId) {
+                                    freshVariant = v;
+                                    break;
+                                }
+                            }
+                            if (freshVariant == null) {
+                                cart.remove(key);
+                                throw new IllegalArgumentException(
+                                        "Varian produk sudah tidak tersedia dan dihapus dari keranjang.");
+                            }
+                            availableStock = freshVariant.getStockQuantity();
+                            if (quantity > availableStock) {
+                                throw new IllegalArgumentException(
+                                        "Stok tidak mencukupi. Stok tersedia: "
+                                        + availableStock);
+                            }
+                            cart.put(key, new CartItem(freshProduct, freshVariant, quantity));
+                        } else {
+                            availableStock = freshProduct.getStockQuantity();
+                            if (quantity > availableStock) {
+                                throw new IllegalArgumentException(
+                                        "Stok tidak mencukupi. Stok tersedia: "
+                                        + availableStock);
+                            }
+                            cart.put(key, new CartItem(freshProduct, null, quantity));
+                        }
                     }
                 }
 

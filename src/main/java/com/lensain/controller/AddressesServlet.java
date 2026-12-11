@@ -18,6 +18,6 @@ public class AddressesServlet extends HttpServlet {
             p.setLong(1,((Number)s.getAttribute("userId")).longValue());
             try(ResultSet r=p.executeQuery()){while(r.next()){Map<String,Object> m=new HashMap<>();for(String k:List.of("recipient_name","phone","address_line","district","city","province","postal_code","created_at"))m.put(k,r.getObject(k));rows.add(m);}}
         }catch(SQLException e){getServletContext().log("Gagal memuat alamat",e);resp.sendError(500,"Alamat tidak dapat dimuat.");return;}
-        req.setAttribute("addresses",rows);req.getRequestDispatcher("/addresses.jsp").forward(req,resp);
+        req.setAttribute("addresses",rows);req.getRequestDispatcher("/WEB-INF/views/addresses.jsp").forward(req,resp);
     }
 }

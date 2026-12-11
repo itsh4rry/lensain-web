@@ -948,23 +948,39 @@
                 }
             });
 
+            function escJsHtml(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
             if (topGrid) {
                 topGrid.innerHTML = ranked.slice(0, 3).map(item => {
                     const statusLabel = item.rank === 1 ? 'REKOMENDASI UTAMA (#1)' : (item.rank === 2 ? 'ALTERNATIF TERBAIK (#2)' : 'PILIHAN SESUAI (#3)');
+                    const safeTitle = escJsHtml(item.title);
+                    const safeSku = escJsHtml(item.sku);
+                    const safeShape = escJsHtml(item.shapeLabel);
+                    const safePrice = escJsHtml(item.priceLabel);
+                    const safeReason = escJsHtml(item.reason);
+                    const safeImg = escJsHtml(item.img);
+                    const safeUrl = escJsHtml(item.url);
                     return '<article class="dss-rec-card ' + (item.rank === 1 ? 'rank-1' : '') + '">' +
                         '<div class="dss-rec-top">' +
                             '<span class="dss-rank-pill">' + statusLabel + '</span>' +
                             '<strong class="dss-score-pill">Skor SAW: ' + item.pct.toFixed(1) + '%</strong>' +
                         '</div>' +
                         '<div class="dss-rec-media">' +
-                            (item.img ? '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy">' : '') +
+                            (item.img ? '<img src="' + safeImg + '" alt="' + safeTitle + '" loading="lazy">' : '') +
                             '<div class="dss-rec-meta">' +
-                                '<small>' + item.sku + ' · ' + item.shapeLabel + '</small>' +
-                                '<h4><a href="' + item.url + '">' + item.title + '</a></h4>' +
-                                '<span class="dss-rec-price">' + item.priceLabel + '</span>' +
+                                '<small>' + safeSku + ' · ' + safeShape + '</small>' +
+                                '<h4><a href="' + safeUrl + '">' + safeTitle + '</a></h4>' +
+                                '<span class="dss-rec-price">' + safePrice + '</span>' +
                             '</div>' +
                         '</div>' +
-                        '<p class="dss-rec-reason">' + item.reason + '</p>' +
+                        '<p class="dss-rec-reason">' + safeReason + '</p>' +
                         '<div class="dss-bars">' +
                             '<div class="dss-bar-item"><span>Wajah (r₁: ' + item.r1.toFixed(2) + ')</span><div class="dss-bar-track"><i style="width:' + Math.round(item.r1 * 100) + '%"></i></div></div>' +
                             '<div class="dss-bar-item"><span>Lensa (r₂: ' + item.r2.toFixed(2) + ')</span><div class="dss-bar-track"><i style="width:' + Math.round(item.r2 * 100) + '%"></i></div></div>' +
@@ -972,8 +988,8 @@
                             '<div class="dss-bar-item"><span>Efisiensi Harga (r₄: ' + item.r4.toFixed(2) + ')</span><div class="dss-bar-track"><i style="width:' + Math.round(item.r4 * 100) + '%"></i></div></div>' +
                         '</div>' +
                         '<div style="display:flex;gap:8px;margin-top:auto">' +
-                            '<button type="button" class="btn-tryon-card" data-open-tryon data-tryon-sku="' + item.sku + '" style="flex:1;justify-content:center">Try-On 👓</button>' +
-                            '<a href="' + item.url + '" class="button ' + (item.rank === 1 ? 'button-neon' : 'button-outline') + ' dss-rec-cta" style="flex:1.3">Pilih Frame <span>→</span></a>' +
+                            '<button type="button" class="btn-tryon-card" data-open-tryon data-tryon-sku="' + safeSku + '" style="flex:1;justify-content:center">Try-On 👓</button>' +
+                            '<a href="' + safeUrl + '" class="button ' + (item.rank === 1 ? 'button-neon' : 'button-outline') + ' dss-rec-cta" style="flex:1.3">Pilih Frame <span>→</span></a>' +
                         '</div>' +
                     '</article>';
                 }).join('');
@@ -985,11 +1001,11 @@
                     const pillClass = item.rank <= 3 ? 'ok' : 'muted';
                     return '<tr>' +
                         '<td><strong>#' + item.rank + '</strong></td>' +
-                        '<td><strong>' + item.title + '</strong><br><small style="color:#9ca292">' + item.shapeLabel + ' · ' + item.lensLabel + '</small></td>' +
+                        '<td><strong>' + escJsHtml(item.title) + '</strong><br><small style="color:#9ca292">' + escJsHtml(item.shapeLabel) + ' · ' + escJsHtml(item.lensLabel) + '</small></td>' +
                         '<td>' + item.c1 + ' → <strong>' + item.r1.toFixed(3) + '</strong></td>' +
                         '<td>' + item.c2 + ' → <strong>' + item.r2.toFixed(3) + '</strong></td>' +
                         '<td>' + item.c3 + ' → <strong>' + item.r3.toFixed(3) + '</strong></td>' +
-                        '<td>' + item.priceLabel + ' → <strong>' + item.r4.toFixed(3) + '</strong></td>' +
+                        '<td>' + escJsHtml(item.priceLabel) + ' → <strong>' + item.r4.toFixed(3) + '</strong></td>' +
                         '<td><strong style="color:var(--neon)">' + item.score.toFixed(4) + ' (' + item.pct.toFixed(1) + '%)</strong></td>' +
                         '<td><span class="admin-badge-pill ' + pillClass + '">' + dec + '</span></td>' +
                     '</tr>';

@@ -457,6 +457,53 @@ public class ProductDAO {
         return map;
     }
 
+    public java.util.Map<Long, ProductImage> findPrimaryImagesByIds(java.util.Collection<Long> productIds)
+            throws SQLException {
+        java.util.Map<Long, ProductImage> map = new java.util.LinkedHashMap<>();
+        if (productIds == null || productIds.isEmpty()) {
+            return map;
+        }
+
+        java.util.List<Long> ids = new ArrayList<>();
+        for (Long id : productIds) {
+            if (id != null && id > 0 && !ids.contains(id)) {
+                ids.add(id);
+            }
+        }
+        if (ids.isEmpty()) {
+            return map;
+        }
+
+        String placeholders = String.join(",", java.util.Collections.nCopies(ids.size(), "?"));
+        String sql = "SELECT id, product_id, image_path, alt_text, sort_order, is_primary "
+                + "FROM product_images WHERE product_id IN (" + placeholders + ") "
+                + "ORDER BY product_id ASC, is_primary DESC, sort_order ASC, id ASC";
+
+        try (Connection conn = DBConnection.getConnection()) {
+            ensureCatalogSeeded(conn);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                for (int i = 0; i < ids.size(); i++) {
+                    ps.setLong(i + 1, ids.get(i));
+                }
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        long productId = rs.getLong("product_id");
+                        if (map.containsKey(productId)) continue;
+                        ProductImage image = new ProductImage();
+                        image.setId(rs.getLong("id"));
+                        image.setProductId(productId);
+                        image.setImagePath(rs.getString("image_path"));
+                        image.setAltText(rs.getString("alt_text"));
+                        image.setSortOrder(rs.getInt("sort_order"));
+                        image.setPrimary(rs.getBoolean("is_primary"));
+                        map.put(productId, image);
+                    }
+                }
+            }
+        }
+        return map;
+    }
+
     public ProductImage findPrimaryImage(long productId)
             throws SQLException {
 

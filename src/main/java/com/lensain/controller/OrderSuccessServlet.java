@@ -82,7 +82,7 @@ public class OrderSuccessServlet extends HttpServlet {
         request.setAttribute("orderNumber", orderNumber);
 
         request.getRequestDispatcher(
-            "/order-success.jsp"
+            "/WEB-INF/views/order-success.jsp"
         ).forward(request, response);
     }
 }

@@ -164,7 +164,7 @@ public class AdminServlet extends HttpServlet {
         q.setAttribute("orders", orders);
         q.setAttribute("orderItems", orderItems);
         q.setAttribute("categories", categories);
-        q.getRequestDispatcher("/admin.jsp").forward(q, p);
+        q.getRequestDispatcher("/WEB-INF/views/admin.jsp").forward(q, p);
     }
 
     @Override
