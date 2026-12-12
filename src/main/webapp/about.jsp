@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link href="<%=context%>/assets/css/style.css?v=mobile-full-1" rel="stylesheet">
+    <link href="<%=context%>/assets/css/style.css?v=cs-1" rel="stylesheet">
 </head>
 <body class="about-page">
 <header class="site-header">
@@ -256,6 +256,77 @@
         </div>
     </section>
 
+    <!-- LAYANAN PELANGGAN & KELUHAN (CS) -->
+    <section class="cs-section" id="layanan-cs" aria-label="Layanan Pelanggan dan Keluhan Lensa.in">
+        <div class="team-heading">
+            <div>
+                <p class="eyebrow">CUSTOMER SERVICE &amp; KELUHAN <span></span></p>
+                <h2>Ada kendala?<br><em>Hubungi CS kami.</em></h2>
+            </div>
+            <p>Punya keluhan terkait pesanan, pengiriman, pembayaran, atau butuh konsultasi frame dan lensa? Tim Customer Service Lensa.in siap membantu Anda dengan cepat.</p>
+        </div>
+
+        <div class="cs-layout">
+            <article class="cs-main-card">
+                <span class="branch-badge">LAYANAN KELUHAN &amp; BANTUAN RESMI</span>
+                <p class="cs-label">WHATSAPP &amp; TELEPON CUSTOMER SERVICE</p>
+                <div class="cs-phone-row">
+                    <strong class="cs-phone-number">+62 812-7244-1708</strong>
+                    <button type="button" class="cs-copy-btn" id="copy-cs-btn" data-phone="0812-7244-1708">Salin Nomor</button>
+                </div>
+                <p class="cs-desc">Simpan atau hubungi nomor resmi di atas untuk melaporkan keluhan pesanan, menanyakan status verifikasi pembayaran, klaim garansi, maupun bantuan teknis website.</p>
+                <div class="cs-meta-grid">
+                    <div>
+                        <small>NOMOR LOKAL</small>
+                        <strong>0812-7244-1708</strong>
+                    </div>
+                    <div>
+                        <small>JAM LAYANAN</small>
+                        <strong>Senin – Sabtu · 09.00 – 20.00 WIB</strong>
+                    </div>
+                </div>
+                <div class="cs-actions">
+                    <a class="button button-neon" href="https://wa.me/6281272441708?text=Halo%20CS%20Lensa.in%2C%20saya%20ingin%20menanyakan%20keluhan%20terkait%20layanan%20Lensa.in." target="_blank" rel="noopener noreferrer">
+                        Chat WhatsApp CS <span>→</span>
+                    </a>
+                    <a class="button button-outline" href="tel:+6281272441708">
+                        Telepon Langsung
+                    </a>
+                </div>
+            </article>
+
+            <div class="cs-topics-card">
+                <p class="cs-label">PINTASAN TOPIK KELUHAN (1 KLIK KE WHATSAPP)</p>
+                <div class="cs-topic-list">
+                    <a class="cs-topic-item" href="https://wa.me/6281272441708?text=Halo%20CS%20Lensa.in%2C%20saya%20ingin%20melaporkan%20keluhan%20pesanan%20atau%20pengiriman.%0AKode%20Pesanan%3A%20%0AKeluhan%3A%20" target="_blank" rel="noopener noreferrer">
+                        <span class="cs-topic-num">01</span>
+                        <div>
+                            <h3>Keluhan Pesanan &amp; Pengiriman</h3>
+                            <p>Barang belum sampai, salah kirim, atau kendala pelacakan pesanan.</p>
+                        </div>
+                        <span class="cs-topic-arrow">↗</span>
+                    </a>
+                    <a class="cs-topic-item" href="https://wa.me/6281272441708?text=Halo%20CS%20Lensa.in%2C%20saya%20ingin%20menanyakan%20garansi%20atau%20pengajuan%20retur%20produk.%0ANama%20Produk%3A%20%0AKendala%3A%20" target="_blank" rel="noopener noreferrer">
+                        <span class="cs-topic-num">02</span>
+                        <div>
+                            <h3>Garansi Frame, Lensa &amp; Retur</h3>
+                            <p>Pengajuan penukaran produk rusak, cacat produksi, atau penyesuaian lensa.</p>
+                        </div>
+                        <span class="cs-topic-arrow">↗</span>
+                    </a>
+                    <a class="cs-topic-item" href="https://wa.me/6281272441708?text=Halo%20CS%20Lensa.in%2C%20saya%20ingin%20bertanya%20mengenai%20pembayaran%20atau%20konsultasi%20produk%20kacamata." target="_blank" rel="noopener noreferrer">
+                        <span class="cs-topic-num">03</span>
+                        <div>
+                            <h3>Pembayaran &amp; Konsultasi Produk</h3>
+                            <p>Konfirmasi transfer bank, kendala checkout, atau rekomendasi frame.</p>
+                        </div>
+                        <span class="cs-topic-arrow">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- LOKASI CABANG -->
     <section class="branches-section" id="lokasi">
         <div class="team-heading">
@@ -292,6 +363,7 @@
         <span class="brand-word"><b>lensa<span>.in</span></b></span>
     </a>
     <a class="footer-about-link" href="<%=context%>/about.jsp">Tentang Kami</a>
+    <a class="footer-about-link" href="https://wa.me/6281272441708?text=Halo%20CS%20Lensa.in%2C%20saya%20ingin%20menanyakan%20keluhan." target="_blank" rel="noopener noreferrer">CS WhatsApp: 0812-7244-1708</a>
     <p>Lihat jelas, tampil bebas.</p>
     <span>© 2026 Lensa.in</span>
 </footer>
@@ -303,6 +375,7 @@
         name: 'Universitas Insan Pembangunan Indonesia (UNIPI)',
         address: 'Jl. Raya Serang No. Km 10, Kadu Jaya, Kec. Curug, Kabupaten Tangerang, Banten 15810',
         hours: 'Senin – Sabtu · 09.00 – 20.00 WIB',
+        cs: '0812-7244-1708 (WhatsApp & Telepon)',
         services: 'Showroom Koleksi, Konsultasi DSS & Virtual Try-On Lounge',
         lat: -6.2222578,
         lng: 106.5603413
@@ -327,6 +400,7 @@
                     '<p>' + branch.address + '</p>' +
                     '<div class="branch-meta-list">' +
                         '<div><small>JAM OPERASIONAL</small><strong>' + branch.hours + '</strong></div>' +
+                        '<div><small>CUSTOMER SERVICE &amp; KELUHAN</small><strong>' + branch.cs + '</strong></div>' +
                         '<div><small>LAYANAN</small><strong>' + branch.services + '</strong></div>' +
                     '</div>' +
                     '<div class="branch-card-actions">' +
@@ -344,6 +418,26 @@
         }
     } else {
         document.getElementById('branch-map').textContent = 'Peta tidak dapat dimuat. Periksa koneksi internet Anda.';
+    }
+
+    const copyCsBtn = document.getElementById('copy-cs-btn');
+    if (copyCsBtn) {
+        copyCsBtn.addEventListener('click', () => {
+            const num = copyCsBtn.getAttribute('data-phone') || '0812-7244-1708';
+            const markCopied = () => {
+                copyCsBtn.textContent = 'Tersalin!';
+                copyCsBtn.classList.add('copied');
+                setTimeout(() => {
+                    copyCsBtn.textContent = 'Salin Nomor';
+                    copyCsBtn.classList.remove('copied');
+                }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(num).then(markCopied).catch(markCopied);
+            } else {
+                markCopied();
+            }
+        });
     }
 </script>
 <script src="<%=context%>/assets/js/wishlist.js?v=wl-1" defer></script>
