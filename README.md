@@ -1,25 +1,76 @@
 # Lensa.in
 
-Aplikasi toko kacamata berbasis Java 17, Jakarta Servlet 6, JSP, Maven, dan MySQL.
+Full-stack eyewear e-commerce web application built with **Java 17**, **Jakarta Servlet 6**, **JSP**, **Maven**, and **MySQL**, featuring a **Simple Additive Weighting (SAW)** recommendation engine and an interactive **Virtual Try-On Studio**.
 
-## Menjalankan
+## Key Features
 
-1. Siapkan Java 17+, Maven, MySQL 8+, dan server servlet yang mendukung Jakarta Servlet 6 (misalnya Tomcat 10.1+).
-2. Buat skema awal dengan `mysql -u root -p < database/schema.sql`, lalu opsional isi katalog awal dengan `mysql -u root -p < database/seed-products.sql` (katalog **50 produk + 6 kategori** juga di-seed otomatis oleh aplikasi saat pertama kali diakses).
-3. Atur koneksi lewat environment: `LENSAIN_DB_URL`, `LENSAIN_DB_USER`, `LENSAIN_DB_PASSWORD`. Nilai bawaan lokal adalah `jdbc:mysql://127.0.0.1:3306/lensa_in_db...`, user `root`, password kosong.
-4. Jalankan pengujian otomatis dengan `mvn test`, lalu kemas aplikasi dengan `mvn package` dan deploy `target/LensaIn.war` ke server.
-5. Daftarkan akun `admin@gmail.com` melalui situs, lalu jalankan `database/promote-admin.sql` di database `lensa_in_db`. Jika memakai email lain, ubah email pada query sebelum menjalankannya. Keluar lalu masuk kembali agar sesi memuat role `ADMIN`.
+- **Product Catalog & 5-Criteria Smart Search** — 50 curated products (46 eyewear models across Luxury & Ultra Limited editions plus 4 accessories) with search by name, frame shape, color, gender, and usage, along with filtering, sorting, and product variants.
+- **Decision Support System (SAW Method)** — Transparent eyewear recommendation assistant using Simple Additive Weighting across 4 criteria with normalized decision matrix breakdowns.
+- **Virtual Try-On Studio** — 46 eyewear models supporting live camera AI face tracking, 4 face-shape simulations, custom photo upload, position/scale/tilt/tint controls, and PNG snapshot export.
+- **Authentication & Order Workflow** — BCrypt password hashing (`jBCrypt`), session shopping cart, saved addresses, atomic stock deduction at checkout, bank transfer payment proof upload, and detailed order history.
+- **Admin Dashboard** — Product CRUD with persistent external image storage, stock management, product archiving, payment proof verification, and full order/payment lifecycle management (automatic stock restoration on cancellation).
+- **Production-Ready Architecture** — HikariCP connection pooling, protected private views under `WEB-INF/views`, JUnit 5 test suite, and Docker / Render deployment support.
 
-## Fitur
+## Tech Stack
 
-- **Katalog & Smart Search 5 Kriteria**: 50 koleksi produk (46 kacamata — termasuk 15 seri Luxury dan 15 Ultra Limited Edition — serta 4 aksesoris), pencarian cerdas berdasarkan nama, bentuk, warna, jenis kelamin, dan penggunaan, rekomendasi otomatis, filter kategori/bentuk frame, sorting, dan detail produk dengan variasi.
-- **SPK / DSS Metode SAW**: Asisten rekomendasi kacamata berbasis Simple Additive Weighting dengan 4 kriteria dan tabel normalisasi matriks transparan.
-- **Virtual Try-On Studio**: 46 model kacamata, Mode Kamera Live (AI Face Tracking), Simulasi 4 Bentuk Wajah, Upload Foto, penyesuaian posisi/ukuran/kemiringan/tint, dan simpan foto PNG.
-- **Wishlist Interaktif & Pemutar Musik**: Simpan produk favorit per browser serta audio latar yang persisten antar halaman.
-- **Autentikasi & Belanja**: Registrasi/login BCrypt, keranjang sesi, checkout dengan pilihan alamat tersimpan & pemotongan stok atomik, upload bukti pembayaran Transfer Bank, serta riwayat pesanan lengkap dengan rincian item.
-- **Panel Admin**: Tambah & edit produk, unggah/ganti foto katalog (tersimpan persisten di luar WAR), ubah stok, arsipkan/aktifkan produk, pratinjau & verifikasi bukti pembayaran, serta kelola status pesanan (`PENDING_PAYMENT`, `PROCESSING`, `SHIPPED`, `COMPLETED`, `CANCELLED` dengan pengembalian stok otomatis) dan status pembayaran (`UNPAID`, `WAITING_VERIFICATION`, `PAID`, `REFUNDED`, `FAILED`).
+| Layer | Technology |
+| --- | --- |
+| Backend | Java 17, Jakarta Servlet 6, JSP |
+| Database & Pooling | MySQL 8+, HikariCP, JDBC |
+| Security | jBCrypt, Prepared Statements, Protected Views |
+| Build & Test | Apache Maven, JUnit 5 |
+| Deployment | Apache Tomcat 10.1+, Docker |
 
-## Konfigurasi
+## Getting Started
 
-- **Database**: `DBConnection` membaca system properties `lensain.db_url`, `lensain.db_user`, `lensain.db_password`, lalu environment `LENSAIN_DB_URL`, `LENSAIN_DB_USER`, `LENSAIN_DB_PASSWORD`. Jangan menaruh kredensial produksi dalam source control.
-- **Direktori Upload Persisten**: `UploadStorageHelper` membaca system property `lensain.upload_dir` atau environment `LENSAIN_UPLOAD_DIR` (bawaan: `~/.lensain-data/uploads`) untuk menyimpan foto produk unggahan admin dan bukti pembayaran agar tidak hilang saat redeploy WAR.
+### Prerequisites
+
+- Java 17+
+- Apache Maven 3.9+
+- MySQL 8+
+- Jakarta Servlet 6 compatible container (e.g., Apache Tomcat 10.1+)
+
+### Local Setup
+
+1. **Initialize the database**
+
+   ```bash
+   mysql -u root -p < database/schema.sql
+   # Optional: manually seed initial catalog (also auto-seeded on first access)
+   mysql -u root -p < database/seed-products.sql
+   ```
+
+2. **Configure environment variables** (optional — defaults to local MySQL `127.0.0.1:3306/lensa_in_db`)
+
+   ```bash
+   export LENSAIN_DB_URL="jdbc:mysql://127.0.0.1:3306/lensa_in_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta"
+   export LENSAIN_DB_USER="root"
+   export LENSAIN_DB_PASSWORD=""
+   export LENSAIN_UPLOAD_DIR="$HOME/.lensain-data/uploads"
+   ```
+
+3. **Run tests and build WAR**
+
+   ```bash
+   mvn test
+   mvn package
+   ```
+
+4. **Deploy** `target/LensaIn.war` to Apache Tomcat 10.1+ (or deploy with Docker using the included `Dockerfile` — see [DEPLOY.md](DEPLOY.md)).
+
+5. **Promote an Admin Account**
+   Register an account via the web UI (default `admin@gmail.com`), then run `database/promote-admin.sql` against `lensa_in_db` and log back in.
+
+## Project Structure
+
+```text
+├── database/          # SQL schemas, catalog seed, and admin promotion script
+├── docker/            # Container entrypoint scripts
+├── src/
+│   ├── main/java/     # Controllers (Servlets), DAOs, Models, Services, Utilities
+│   ├── main/webapp/   # JSP views, static assets, Virtual Try-On scripts
+│   └── test/          # JUnit 5 unit tests
+├── Dockerfile
+├── DEPLOY.md
+└── pom.xml
+```
